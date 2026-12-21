@@ -1,0 +1,15 @@
+{
+  "name": "termloop-teams-pilot",
+  "version": "0.1.0",
+  "description": "A tiny HTTP service for exercising a pull-request pipeline.",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
