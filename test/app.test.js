@@ -106,3 +106,14 @@ test('non-GET method returns 405', async () => {
   assert.equal(headers.get('allow'), 'GET');
   assert.deepEqual(body, { error: 'method not allowed' });
 });
+
+test('GET /greet?shout=1 upper-cases the greeting', async () => {
+  const { status, body } = await request('/greet?name=Ada&shout=1');
+  assert.equal(status, 200);
+  assert.deepEqual(body, { message: 'HELLO, ADA!' });
+});
+
+test('GET /greet ignores shout values other than 1', async () => {
+  const { body } = await request('/greet?name=Ada&shout=yes');
+  assert.deepEqual(body, { message: 'Hello, Ada!' });
+});

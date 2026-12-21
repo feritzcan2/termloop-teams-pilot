@@ -17,10 +17,11 @@ function send(res, status, body, headers = {}) {
   res.end(payload);
 }
 
-export function greetingFor(rawName) {
+export function greetingFor(rawName, shout = false) {
   const trimmed = (rawName ?? '').trim();
   const name = trimmed === '' ? 'world' : trimmed.slice(0, MAX_NAME_LENGTH);
-  return `Hello, ${name}!`;
+  const greeting = `Hello, ${name}!`;
+  return shout ? greeting.toUpperCase() : greeting;
 }
 
 export function handler(req, res) {
@@ -43,7 +44,12 @@ export function handler(req, res) {
       });
       return;
     case '/greet':
-      send(res, 200, { message: greetingFor(url.searchParams.get('name')) });
+      send(res, 200, {
+        message: greetingFor(
+          url.searchParams.get('name'),
+          url.searchParams.get('shout') === '1',
+        ),
+      });
       return;
     default:
       send(res, 404, { error: 'not found' });

@@ -46,6 +46,7 @@ All responses are JSON (`application/json; charset=utf-8`).
 | other  | any path          | `405 {"error":"method not allowed"}`                      |
 
 `name` defaults to `world`, is trimmed, and is capped at 64 characters.
+`shout=1` upper-cases the greeting.
 
 ## Branch flow
 
