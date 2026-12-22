@@ -52,7 +52,7 @@ export function handler(req, res) {
       });
       return;
     case '/ping':
-      send(res, 200, { pong: false });
+      send(res, 200, { pong: true });
       return;
     default:
       send(res, 404, { error: 'not found' });
