@@ -27,7 +27,7 @@ export function greetingFor(rawName, shout = false) {
 export function farewellFor(rawName) {
   const trimmed = (rawName ?? '').trim();
   const name = trimmed === '' ? 'world' : trimmed.slice(0, MAX_NAME_LENGTH);
-  return `Goodbye, ${name}.`;
+  return `Goodbye, ${name}!`;
 }
 
 export function handler(req, res) {
