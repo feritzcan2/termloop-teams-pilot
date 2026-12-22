@@ -18,8 +18,8 @@ function send(res, status, body, headers = {}) {
 }
 
 export function greetingFor(rawName, shout = false) {
-  const trimmed = (rawName ?? '').trim();
-  const name = trimmed === '' ? 'world' : trimmed.slice(0, MAX_NAME_LENGTH);
+  const trimmed = (rawName ?? '').slice(0, MAX_NAME_LENGTH).trim();
+  const name = trimmed === '' ? 'world' : trimmed;
   const greeting = `Hello, ${name}!`;
   return shout ? greeting.toUpperCase() : greeting;
 }
