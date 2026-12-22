@@ -24,6 +24,12 @@ export function greetingFor(rawName, shout = false) {
   return shout ? greeting.toUpperCase() : greeting;
 }
 
+export function farewellFor(rawName) {
+  const trimmed = (rawName ?? '').trim();
+  const name = trimmed === '' ? 'world' : trimmed.slice(0, MAX_NAME_LENGTH);
+  return `Goodbye, ${name}!`;
+}
+
 export function handler(req, res) {
   const url = new URL(req.url ?? '/', 'http://localhost');
 
@@ -50,6 +56,9 @@ export function handler(req, res) {
           url.searchParams.get('shout') === '1',
         ),
       });
+      return;
+    case '/farewell':
+      send(res, 200, { message: farewellFor(url.searchParams.get('name')) });
       return;
     default:
       send(res, 404, { error: 'not found' });
