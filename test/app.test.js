@@ -94,6 +94,14 @@ test('GET /greet caps the name at 64 characters', async () => {
   assert.deepEqual(body, { message: `Hello, ${'x'.repeat(64)}!` });
 });
 
+test('GET /greet trims the name before capping it', async () => {
+  const padded = await request(`/greet?name=${'%20'.repeat(64)}Ada`);
+  assert.deepEqual(padded.body, { message: 'Hello, Ada!' });
+
+  const long = await request(`/greet?name=${'%20'.repeat(10)}${'x'.repeat(64)}`);
+  assert.deepEqual(long.body, { message: `Hello, ${'x'.repeat(64)}!` });
+});
+
 test('unknown path returns 404', async () => {
   const { status, body } = await request('/nope');
   assert.equal(status, 404);
