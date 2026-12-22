@@ -117,3 +117,9 @@ test('GET /greet ignores shout values other than 1', async () => {
   const { body } = await request('/greet?name=Ada&shout=yes');
   assert.deepEqual(body, { message: 'Hello, Ada!' });
 });
+
+test('GET /ping answers pong', async () => {
+  const { status, body } = await request('/ping');
+  assert.equal(status, 200);
+  assert.deepEqual(body, { pong: true });
+});
